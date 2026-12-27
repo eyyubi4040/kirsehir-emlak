@@ -1,7 +1,7 @@
 import { useMemo } from "react";
 import { useSearchParams } from "react-router-dom";
 import { Heart, RotateCcw, Search, SlidersHorizontal } from "lucide-react";
-import { PROPERTIES, type ListingType, type PropertyCategory } from "../data/properties";
+import type { ListingType, PropertyCategory } from "../data/properties";
 import { PropertyCard } from "../components/PropertyCard";
 import { useAppContext } from "../context/FavoritesContext";
 
@@ -9,7 +9,7 @@ const CATEGORIES: ("Tümü" | PropertyCategory)[] = ["Tümü", "Rezidans", "Vill
 
 export function PortfolioPage() {
   const [searchParams, setSearchParams] = useSearchParams();
-  const { favorites } = useAppContext();
+  const { properties, favorites } = useAppContext();
 
   const type = (searchParams.get("tip") as ListingType | "") || "";
   const category = (searchParams.get("kategori") as PropertyCategory | "") || "";
@@ -33,7 +33,7 @@ export function PortfolioPage() {
     const q = query.trim().toLocaleLowerCase("tr-TR");
     const dist = district.trim().toLocaleLowerCase("tr-TR");
 
-    const list = PROPERTIES.filter((p) => {
+    const list = properties.filter((p) => {
       if (onlyFavs && !favorites.includes(p.id)) return false;
       if (type && p.type !== type) return false;
       if (category && p.category !== category) return false;
@@ -50,7 +50,7 @@ export function PortfolioPage() {
     else if (sort === "price-desc") sorted.sort((a, b) => b.price - a.price);
     else if (sort === "area-desc") sorted.sort((a, b) => b.grossArea - a.grossArea);
     return sorted;
-  }, [type, category, district, query, sort, onlyFavs, favorites]);
+  }, [properties, type, category, district, query, sort, onlyFavs, favorites]);
 
   const hasFilters = Boolean(type || category || district || query || onlyFavs);
 

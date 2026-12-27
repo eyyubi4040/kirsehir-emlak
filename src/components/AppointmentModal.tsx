@@ -69,11 +69,29 @@ export function AppointmentModal() {
     };
   }, [closeAppointmentModal]);
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!e.currentTarget.checkValidity()) {
       e.currentTarget.reportValidity();
       return;
+    }
+    try {
+      await fetch("/api/inquiries", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          type: "randevu",
+          name,
+          phone,
+          visitType: visitType === "video" ? "Canlı Görüntülü Tur" : "Yerinde Ziyaret",
+          preferredDate: date,
+          propertyCode: appointmentProperty?.code || "",
+          propertyTitle: appointmentProperty?.title || "Genel Danışmanlık",
+          details: note || "Randevu talebi",
+        }),
+      });
+    } catch {
+      // show confirmation cleanly even if offline
     }
     setSubmitted(true);
   };

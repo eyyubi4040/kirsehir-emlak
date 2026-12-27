@@ -13,8 +13,14 @@ WORKDIR /app
 ENV NODE_ENV=production \
     PORT=3000
 
+COPY package.json bun.lock* ./
+RUN bun install --production --ignore-scripts || bun install --production --ignore-scripts --no-save
+
 COPY --from=builder /app/dist ./dist
 COPY --from=builder /app/server.ts ./server.ts
+COPY --from=builder /app/gcsStore.ts ./gcsStore.ts
+COPY --from=builder /app/src/data/properties.ts ./src/data/properties.ts
+COPY --from=builder /app/src/config/assets.ts ./src/config/assets.ts
 
 EXPOSE 3000
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \

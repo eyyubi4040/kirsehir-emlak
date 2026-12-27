@@ -48,11 +48,26 @@ export function ValuationPage() {
     return { min, mid, max, perSqm: Math.round(basePerSqm), change: distObj.yearlyChange };
   }, [propType, district, area, age]);
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!e.currentTarget.checkValidity()) {
       e.currentTarget.reportValidity();
       return;
+    }
+    try {
+      await fetch("/api/inquiries", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          type: "degerleme",
+          name,
+          phone,
+          subject: `${district} • ${propType}`,
+          details: `${area} m² • ${rooms} • ${age} | Tahmini Band: ${formatTRY(estimate.min)} – ${formatTRY(estimate.max)}`,
+        }),
+      });
+    } catch {
+      // ignore offline
     }
     setSubmitted(true);
   };

@@ -14,11 +14,27 @@ export function ContactPage() {
   const phoneErrId = useId();
   const emailErrId = useId();
 
-  const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     if (!e.currentTarget.checkValidity()) {
       e.currentTarget.reportValidity();
       return;
+    }
+    try {
+      await fetch("/api/inquiries", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          type: "iletisim",
+          name,
+          phone,
+          email,
+          subject,
+          details: message,
+        }),
+      });
+    } catch {
+      // ignore offline
     }
     setSent(true);
   };

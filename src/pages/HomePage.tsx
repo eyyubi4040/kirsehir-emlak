@@ -73,7 +73,7 @@ const SLIDE_DURATION_MS = 5500;
 
 export function HomePage() {
   const navigate = useNavigate();
-  const { openAppointmentModal } = useAppContext();
+  const { properties, openAppointmentModal } = useAppContext();
 
   const [heroIdx, setHeroIdx] = useState(0);
   const [searchType, setSearchType] = useState<ListingType>("Satılık");
@@ -97,7 +97,7 @@ export function HomePage() {
   const prevSlide = () => setHeroIdx((prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length);
   const nextSlide = () => setHeroIdx((prev) => (prev + 1) % HERO_SLIDES.length);
 
-  const featuredList = PROPERTIES.filter((p) =>
+  const featuredList = properties.filter((p) =>
     activeCategory === "Tümü" ? p.featured : p.category === activeCategory
   ).slice(0, 6);
 
@@ -521,7 +521,7 @@ export function HomePage() {
               to="/portfoy"
               className="group inline-flex h-13 items-center gap-2.5 rounded-2xl border border-[#002F6D]/20 bg-white px-7 text-sm font-bold text-[#002F6D] shadow-sm transition-all hover:border-[#002F6D] hover:bg-[#002F6D] hover:text-white"
             >
-              <span>Tüm Portföyü Görüntüle ({PROPERTIES.length} Aktif İlan)</span>
+              <span>Tüm Portföyü Görüntüle ({properties.length} Aktif İlan)</span>
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </Link>
           </div>

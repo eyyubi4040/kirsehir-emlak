@@ -1,7 +1,10 @@
-import React, { createContext, useContext, useEffect, useState } from "react";
-import type { Property } from "../data/properties";
+import React, { createContext, useCallback, useContext, useEffect, useState } from "react";
+import { PROPERTIES, type Property } from "../data/properties";
 
 interface AppContextValue {
+  properties: Property[];
+  propertiesLoading: boolean;
+  refreshProperties: () => Promise<void>;
   favorites: string[];
   toggleFavorite: (id: string) => void;
   isFavorite: (id: string) => boolean;
@@ -12,10 +15,12 @@ interface AppContextValue {
 }
 
 const AppContext = createContext<AppContextValue | null>(null);
-
 const STORAGE_KEY = "kirsehir_emlak_favorites_v1";
 
 export function AppProvider({ children }: { children: React.ReactNode }) {
+  const [properties, setProperties] = useState<Property[]>(PROPERTIES);
+  const [propertiesLoading, setPropertiesLoading] = useState(true);
+
   const [favorites, setFavorites] = useState<string[]>(() => {
     if (typeof window === "undefined") return [];
     try {
@@ -29,11 +34,30 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [appointmentProperty, setAppointmentProperty] = useState<Property | null>(null);
 
+  const refreshProperties = useCallback(async () => {
+    try {
+      const res = await fetch("/api/properties", { cache: "no-store" });
+      if (!res.ok) return;
+      const data = await res.json();
+      if (data?.ok && Array.isArray(data.properties)) {
+        setProperties(data.properties);
+      }
+    } catch {
+      // Keep built-in fallback if offline
+    } finally {
+      setPropertiesLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    void refreshProperties();
+  }, [refreshProperties]);
+
   useEffect(() => {
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(favorites));
     } catch {
-      // ignore storage quota issues
+      // ignore storage quota
     }
   }, [favorites]);
 
@@ -55,6 +79,9 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
   return (
     <AppContext.Provider
       value={{
+        properties,
+        propertiesLoading,
+        refreshProperties,
         favorites,
         toggleFavorite,
         isFavorite,

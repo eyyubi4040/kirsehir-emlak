@@ -18,15 +18,15 @@ import {
   TrendingUp,
   Video,
 } from "lucide-react";
-import { formatTRY, PROPERTIES } from "../data/properties";
+import { formatTRY } from "../data/properties";
 import { useAppContext } from "../context/FavoritesContext";
 import { MortgageCalculator } from "../components/MortgageCalculator";
 import { PropertyCard } from "../components/PropertyCard";
 
 export function PropertyDetailPage() {
   const { slug } = useParams();
-  const property = PROPERTIES.find((p) => p.slug === slug);
-  const { isFavorite, toggleFavorite, openAppointmentModal } = useAppContext();
+  const { properties, isFavorite, toggleFavorite, openAppointmentModal } = useAppContext();
+  const property = properties.find((p) => p.slug === slug);
 
   const [activeImageIdx, setActiveImageIdx] = useState(0);
   const [copied, setCopied] = useState(false);
@@ -48,7 +48,7 @@ export function PropertyDetailPage() {
   }
 
   const fav = isFavorite(property.id);
-  const related = PROPERTIES.filter((p) => p.id !== property.id).slice(0, 3);
+  const related = properties.filter((p) => p.id !== property.id).slice(0, 3);
 
   const handleShare = async () => {
     try {
