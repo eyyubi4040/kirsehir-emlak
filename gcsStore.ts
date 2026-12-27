@@ -164,17 +164,14 @@ async function writeJsonArrayWithBackup<T>(
     const primary = bucket.file(primaryPath);
     const backup = bucket.file(backupPath);
 
-    await primary.save(serialized, {
+    const saveOpts = {
       resumable: false,
       contentType: "application/json; charset=utf-8",
       metadata: { cacheControl: "no-store, private" },
-    });
+    } as Parameters<typeof primary.save>[1];
 
-    await backup.save(serialized, {
-      resumable: false,
-      contentType: "application/json; charset=utf-8",
-      metadata: { cacheControl: "no-store, private" },
-    });
+    await primary.save(serialized, saveOpts);
+    await backup.save(serialized, saveOpts);
   });
 }
 
@@ -279,7 +276,7 @@ export async function uploadImageToGCS(file: File): Promise<string> {
       metadata: {
         cacheControl: "public, max-age=31536000, immutable",
       },
-    });
+    } as Parameters<typeof gcsFile.save>[1]);
   });
 
   return `https://storage.googleapis.com/${BUCKET_NAME}/${destination}`;

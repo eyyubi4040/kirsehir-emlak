@@ -30,7 +30,6 @@ import {
   formatTRY,
   KIRSEHIR_DISTRICTS,
   LIFESTYLE_COLLECTIONS,
-  PROPERTIES,
   TESTIMONIALS,
   type ListingType,
   type PropertyCategory,
