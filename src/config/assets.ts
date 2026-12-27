@@ -1,0 +1,28 @@
+const GCS_BASE = "https://storage.googleapis.com/eycodex/kirsehir-emlak";
+
+export const ASSETS = {
+  logo: `${GCS_BASE}/logo.png`,
+  logoLight: `${GCS_BASE}/logo-light.png`,
+  favicon: `${GCS_BASE}/favicon.png`,
+  hero: `${GCS_BASE}/images/hero-architecture.jpg`,
+  penthouse: `${GCS_BASE}/images/prop-penthouse.jpg`,
+  villa: `${GCS_BASE}/images/prop-villa.jpg`,
+  residence: `${GCS_BASE}/images/prop-residence.jpg`,
+  commercial: `${GCS_BASE}/images/prop-commercial.jpg`,
+  land: `${GCS_BASE}/images/prop-land.jpg`,
+  duplex: `${GCS_BASE}/images/prop-duplex.jpg`,
+  office: `${GCS_BASE}/images/office-interior.jpg`,
+  interiorKitchen: `${GCS_BASE}/images/interior-kitchen.jpg`,
+  interiorBedroom: `${GCS_BASE}/images/interior-bedroom.jpg`,
+  interiorTerrace: `${GCS_BASE}/images/interior-terrace.jpg`,
+  interiorBath: `${GCS_BASE}/images/interior-bath.jpg`,
+  droneCity: `${GCS_BASE}/images/drone-city.jpg`,
+  keysHandover: `${GCS_BASE}/images/keys-handover.jpg`,
+  modernFacade: `${GCS_BASE}/images/modern-facade.jpg`,
+  luxuryGarden: `${GCS_BASE}/images/luxury-garden.jpg`,
+  ctaSkyline: `${GCS_BASE}/images/cta-skyline.jpg`,
+  advisorEmre: `${GCS_BASE}/images/advisor-emre.jpg`,
+  advisorSelin: `${GCS_BASE}/images/advisor-selin.jpg`,
+  advisorMertcan: `${GCS_BASE}/images/advisor-mertcan.jpg`,
+  eycodexLogo: "https://storage.googleapis.com/eycodex/eycodex-main/assets/images/eycodexlogo.webp",
+} as const;

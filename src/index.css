@@ -1,0 +1,115 @@
+@import "tailwindcss";
+
+@theme {
+  --color-navy-950: #040d1e;
+  --color-navy-900: #06142e;
+  --color-navy-800: #00204c;
+  --color-navy-700: #002f6d;
+  --color-navy-600: #0a428c;
+  --color-navy-500: #1b5bb0;
+  --color-amber-500: #ff9202;
+  --color-amber-600: #e57f00;
+  --color-amber-400: #ffa933;
+  --font-display: "Plus Jakarta Sans", "Inter", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    color: #0b162c;
+    background-color: #f8fafc;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Modern Web Guidance: Native <dialog> scroll containment & backdrop */
+dialog:modal {
+  overscroll-behavior: contain;
+  max-width: min(92vw, 680px);
+  max-height: 90dvh;
+  margin: auto;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  overflow: visible;
+}
+
+dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background: rgba(4, 13, 30, 0.72);
+  backdrop-filter: blur(8px);
+}
+
+dialog[open] {
+  display: flex;
+  flex-direction: column;
+  animation: dialog-in 0.24s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@keyframes dialog-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px) scale(0.98);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Modern Web Guidance: Post-interaction validation (:user-invalid / :user-valid) */
+.field-input:is(:user-invalid, .user-invalid-fallback) {
+  border-color: #dc2626;
+  background-color: #fef2f2;
+}
+
+.field-input:is(:user-invalid, .user-invalid-fallback) + .field-error {
+  display: flex;
+}
+
+.field-input:user-valid {
+  border-color: #10b981;
+}
+
+.field-error {
+  display: none;
+  align-items: center;
+  gap: 0.375rem;
+  color: #dc2626;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  margin-top: 0.375rem;
+}
+
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle architectural dot grid */
+.bg-architectural-grid {
+  background-image: radial-gradient(rgba(0, 47, 109, 0.08) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+.bg-architectural-grid-dark {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.07) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
