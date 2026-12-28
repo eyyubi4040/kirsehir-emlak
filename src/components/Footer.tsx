@@ -1,9 +1,16 @@
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { ArrowUpRight, BadgeCheck, Clock, Lock, Mail, MapPin, Phone, ShieldCheck } from "lucide-react";
 import { ASSETS } from "../config/assets";
 
 export function Footer() {
   const year = new Date().getFullYear();
+  const { pathname } = useLocation();
+
+  const handleHomeClick = () => {
+    if (pathname === "/") {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
 
   return (
     <footer className="relative overflow-hidden bg-[#040D1E] text-slate-300">
@@ -19,7 +26,7 @@ export function Footer() {
       <div className="relative mx-auto max-w-7xl px-4 pb-12 pt-20 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-12 border-b border-white/10 pb-16 lg:grid-cols-12">
           <div className="lg:col-span-4">
-            <Link to="/" className="inline-block">
+            <Link to="/" onClick={handleHomeClick} className="inline-block">
               <img
                 src={ASSETS.logoLight}
                 alt="Kırşehir Emlak"

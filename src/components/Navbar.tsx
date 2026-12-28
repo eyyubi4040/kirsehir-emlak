@@ -33,6 +33,14 @@ export function Navbar() {
     setMobileOpen(false);
   }, [pathname]);
 
+  const handleNavClick = (targetPath: string) => {
+    setMobileOpen(false);
+    const cleanTarget = targetPath.split("?")[0];
+    if (pathname === cleanTarget) {
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  };
+
   return (
     <header
       className={`fixed inset-x-0 top-0 z-40 transition-all duration-300 ${
@@ -44,6 +52,7 @@ export function Navbar() {
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 sm:px-6 lg:px-8">
         <Link
           to="/"
+          onClick={() => handleNavClick("/")}
           className="group flex shrink-0 items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[#FF9202] focus-visible:ring-offset-2 rounded-lg"
           aria-label="Kırşehir Emlak Ana Sayfa"
         >
@@ -62,6 +71,7 @@ export function Navbar() {
               key={item.to}
               to={item.to}
               end={item.to === "/"}
+              onClick={() => handleNavClick(item.to)}
               className={({ isActive }) =>
                 `relative rounded-xl px-4 py-2 text-sm font-semibold transition-colors ${
                   useLightHeader
@@ -126,6 +136,7 @@ export function Navbar() {
         <div className="flex items-center gap-2 lg:hidden">
           <Link
             to="/portfoy?favoriler=1"
+            onClick={() => handleNavClick("/portfoy?favoriler=1")}
             className={`relative flex h-11 w-11 items-center justify-center rounded-xl border ${
               useLightHeader
                 ? "border-white/20 bg-white/10 text-white"
@@ -172,6 +183,7 @@ export function Navbar() {
                   key={item.to}
                   to={item.to}
                   end={item.to === "/"}
+                  onClick={() => handleNavClick(item.to)}
                   className={({ isActive }) =>
                     `flex items-center justify-between rounded-xl px-4 py-3 text-base font-semibold ${
                       isActive ? "bg-[#002F6D] text-white" : "text-slate-700 hover:bg-slate-100"
@@ -186,6 +198,7 @@ export function Navbar() {
               <div className="mt-3 grid grid-cols-1 gap-2 border-t border-slate-100 pt-4 sm:grid-cols-2">
                 <Link
                   to="/degerleme"
+                  onClick={() => handleNavClick("/degerleme")}
                   className="flex h-12 items-center justify-center gap-2 rounded-xl border border-[#002F6D]/20 bg-[#002F6D]/5 text-sm font-bold text-[#002F6D]"
                 >
                   <Sparkles className="h-4 w-4 text-[#FF9202]" />
