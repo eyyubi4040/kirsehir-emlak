@@ -1,6 +1,6 @@
 import { useEffect, useId, useRef, useState, type FormEvent } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { AnimatePresence, motion } from "framer-motion";
+import { motion } from "framer-motion";
 import {
   ArrowRight,
   ArrowUpRight,
@@ -86,6 +86,8 @@ export function HomePage() {
   const { properties, openAppointmentModal } = useAppContext();
 
   const [heroIdx, setHeroIdx] = useState(0);
+  const [prevHeroIdx, setPrevHeroIdx] = useState<number | null>(null);
+  const loadedSlidesRef = useRef<Set<number>>(new Set([0]));
   const [searchType, setSearchType] = useState<ListingType>("Satılık");
   const [searchCategory, setSearchCategory] = useState<string>("");
   const [searchDistrict, setSearchDistrict] = useState<string>("");
@@ -150,18 +152,58 @@ export function HomePage() {
     setSearchQuery("");
   };
 
+  const goToSlide = (targetIdx: number) => {
+    if (targetIdx === heroIdx) return;
+    setPrevHeroIdx(heroIdx);
+    setHeroIdx(targetIdx);
+  };
+
   useEffect(() => {
+    // Gently pre-decode secondary hero slides after first paint so transitions never stall or flash
+    const warmTimer = window.setTimeout(() => {
+      HERO_SLIDES.forEach((slide, idx) => {
+        if (idx === 0) return;
+        const img = new Image();
+        img.decoding = "async";
+        img.src = slide.src;
+        if (img.complete) {
+          loadedSlidesRef.current.add(idx);
+        } else {
+          img.onload = () => {
+            if (typeof img.decode === "function") {
+              img.decode().catch(() => {}).finally(() => {
+                loadedSlidesRef.current.add(idx);
+              });
+            } else {
+              loadedSlidesRef.current.add(idx);
+            }
+          };
+        }
+      });
+    }, 500);
+
     const timer = window.setInterval(() => {
       if (document.visibilityState === "visible") {
-        setHeroIdx((prev) => (prev + 1) % HERO_SLIDES.length);
+        setHeroIdx((current) => {
+          const next = (current + 1) % HERO_SLIDES.length;
+          if (!loadedSlidesRef.current.has(next)) {
+            return current;
+          }
+          setPrevHeroIdx(current);
+          return next;
+        });
       }
     }, SLIDE_DURATION_MS);
-    return () => window.clearInterval(timer);
+
+    return () => {
+      window.clearTimeout(warmTimer);
+      window.clearInterval(timer);
+    };
   }, []);
 
   const currentSlide = HERO_SLIDES[heroIdx];
-  const prevSlide = () => setHeroIdx((prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length);
-  const nextSlide = () => setHeroIdx((prev) => (prev + 1) % HERO_SLIDES.length);
+  const prevSlide = () => goToSlide((heroIdx - 1 + HERO_SLIDES.length) % HERO_SLIDES.length);
+  const nextSlide = () => goToSlide((heroIdx + 1) % HERO_SLIDES.length);
 
   const featuredList = properties.filter((p) =>
     activeCategory === "Tümü" ? p.featured : p.category === activeCategory
@@ -182,36 +224,45 @@ export function HomePage() {
     <div className="overflow-x-clip">
       {/* CINEMATIC HERO SECTION WITH FLOWING ARCHITECTURE SLIDESHOW */}
       <section className="relative flex min-h-[100svh] flex-col justify-between bg-[#040D1E] pt-24 text-white sm:pt-28 lg:min-h-[790px] lg:pt-32">
-        <div className="absolute inset-0 overflow-hidden">
-          <AnimatePresence mode="sync" initial={false}>
-            <motion.img
-              key={currentSlide.src}
-              src={currentSlide.src}
-              alt={currentSlide.title}
-              fetchPriority={heroIdx === 0 ? "high" : undefined}
-              width={1920}
-              height={1080}
-              initial={{ opacity: 0, scale: 1.08 }}
-              animate={{ opacity: 0.92, scale: 1.01 }}
-              exit={{ opacity: 0 }}
-              transition={{
-                opacity: { duration: 1.15, ease: "easeInOut" },
-                scale: { duration: 6.2, ease: "easeOut" },
-              }}
-              className="absolute inset-0 h-full w-full object-cover object-center"
-            />
-          </AnimatePresence>
+        <div className="absolute inset-0 overflow-hidden bg-[#040D1E]">
+          {/* Keep all slides mounted & pre-decoded; previous slide stays solid (opacity-100) underneath while incoming slide fades in on top -> zero black flash & zero mobile GPU jank */}
+          {HERO_SLIDES.map((slide, idx) => {
+            const isActive = idx === heroIdx;
+            const isPrev = idx === prevHeroIdx && idx !== heroIdx;
+            return (
+              <img
+                key={slide.src}
+                src={slide.src}
+                alt={slide.title}
+                width={1344}
+                height={756}
+                decoding="async"
+                fetchPriority={idx === 0 ? "high" : "low"}
+                onLoad={() => {
+                  loadedSlidesRef.current.add(idx);
+                }}
+                aria-hidden={!isActive}
+                className={`absolute inset-0 h-full w-full object-cover object-center transition-opacity duration-700 ease-out ${
+                  isActive
+                    ? "z-20 opacity-100"
+                    : isPrev
+                    ? "z-10 opacity-100"
+                    : "pointer-events-none z-0 opacity-0"
+                }`}
+              />
+            );
+          })}
 
           {/* Balanced scrims: keep architecture vivid in the center on mobile while guaranteeing text contrast */}
-          <div className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#040D1E]/75 via-[#040D1E]/18 to-[#040D1E]/92" />
-          <div className="pointer-events-none absolute inset-0 hidden bg-gradient-to-r from-[#040D1E]/85 via-[#040D1E]/40 to-transparent md:block" />
+          <div className="pointer-events-none absolute inset-0 z-[25] bg-gradient-to-b from-[#040D1E]/75 via-[#040D1E]/22 to-[#040D1E]/92" />
+          <div className="pointer-events-none absolute inset-0 z-[25] hidden bg-gradient-to-r from-[#040D1E]/85 via-[#040D1E]/40 to-transparent md:block" />
           <div
-            className="pointer-events-none absolute -right-24 top-1/4 h-[440px] w-[440px] rounded-full bg-[#FF9202]/15 blur-[130px]"
+            className="pointer-events-none absolute -right-24 top-1/4 z-[25] hidden h-[440px] w-[440px] rounded-full bg-[#FF9202]/15 blur-[130px] md:block"
             aria-hidden="true"
           />
         </div>
 
-        <div className="relative mx-auto flex w-full max-w-7xl flex-1 flex-col justify-between px-4 pb-8 pt-2 sm:px-6 sm:pb-10 lg:justify-center lg:px-8 lg:py-12">
+        <div className="relative z-30 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-between px-4 pb-8 pt-2 sm:px-6 sm:pb-10 lg:justify-center lg:px-8 lg:py-12">
           {/* TOP HERO COPY & SLIDE META */}
           <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-end lg:gap-8">
             <div className="max-w-3xl">
@@ -306,17 +357,17 @@ export function HomePage() {
                     <button
                       key={s.title}
                       type="button"
-                      onClick={() => setHeroIdx(i)}
+                      onClick={() => goToSlide(i)}
                       aria-label={`Görsel ${i + 1}: ${s.title}`}
                       className="group relative h-1.5 w-9 cursor-pointer overflow-hidden rounded-full bg-white/25 transition-all hover:bg-white/40"
                     >
                       {heroIdx === i && (
                         <motion.span
                           key={`bar-d-${heroIdx}`}
-                          initial={{ width: "0%" }}
-                          animate={{ width: "100%" }}
+                          initial={{ scaleX: 0 }}
+                          animate={{ scaleX: 1 }}
                           transition={{ duration: SLIDE_DURATION_MS / 1000, ease: "linear" }}
-                          className="absolute inset-y-0 left-0 rounded-full bg-[#FF9202]"
+                          className="absolute inset-0 origin-left rounded-full bg-[#FF9202]"
                         />
                       )}
                     </button>
@@ -383,7 +434,7 @@ export function HomePage() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.55, delay: 0.24, ease: [0.16, 1, 0.3, 1] }}
-              className="rounded-2xl border border-white/15 bg-[#06142E]/65 p-2.5 shadow-[0_20px_50px_rgba(0,0,0,0.45)] backdrop-blur-xl md:hidden"
+              className="rounded-2xl border border-white/15 bg-[#06142E]/72 p-2.5 shadow-[0_20px_50px_rgba(0,0,0,0.45)] backdrop-blur-md md:hidden"
             >
               <div className="mb-2 flex items-center justify-between gap-2">
                 <div className="inline-flex rounded-xl bg-white/10 p-0.5">
@@ -584,7 +635,7 @@ export function HomePage() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.6, delay: 0.32 }}
-          className="relative border-t border-white/10 bg-[#040D1E]/70 backdrop-blur-md"
+          className="relative z-30 border-t border-white/10 bg-[#040D1E]/75 backdrop-blur-sm"
         >
           <div className="mx-auto grid max-w-7xl grid-cols-2 divide-x divide-white/10 px-4 sm:grid-cols-4 sm:px-6 lg:px-8">
             {[
