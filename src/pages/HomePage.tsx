@@ -40,42 +40,42 @@ import { PropertyCard } from "../components/PropertyCard";
 import { MortgageCalculator } from "../components/MortgageCalculator";
 import { useAppContext } from "../context/FavoritesContext";
 
-const CATEGORIES: ("Tümü" | PropertyCategory)[] = ["Tümü", "Rezidans", "Villa", "Konut", "Ticari", "Arsa"];
+const CATEGORIES: ("Tümü" | PropertyCategory)[] = ["Tümü", "Konut", "Dubleks", "Villa", "Ticari", "Arsa"];
 
 const FILTER_CATEGORY_OPTIONS = [
   { value: "", label: "Tümü" },
-  { value: "Rezidans", label: "Rezidans" },
-  { value: "Villa", label: "Müstakil Villa" },
   { value: "Konut", label: "Konut / Daire" },
-  { value: "Ticari", label: "Ticari / Plaza" },
+  { value: "Dubleks", label: "Dubleks" },
+  { value: "Villa", label: "Müstakil Villa" },
+  { value: "Ticari", label: "Ticari / Dükkan" },
   { value: "Arsa", label: "İmarlı Arsa" },
 ];
 
 const HERO_SLIDES = [
   {
     src: ASSETS.hero,
-    title: "Kervansaray Prestige Rezidans",
-    tag: "Gün Batımı Mimarisi",
+    title: "Kervansaray 4+1 Yeni Dubleks",
+    tag: "Geniş Teraslı Aile Yaşamı",
   },
   {
     src: ASSETS.villa,
-    title: "Bağbaşı Müstakil Taş & Cam Villa",
-    tag: "Özel Bahçeli Yaşam",
+    title: "Mehtap Tepesi Müstakil Villa",
+    tag: "Şehir Manzaralı Bahçeli Yaşam",
   },
   {
     src: ASSETS.interiorTerrace,
-    title: "Medrese Panoramik Teras Dubleks",
-    tag: "İç Mimarlı Tasarım",
+    title: "Medrese Merkezi 4+1 Daire",
+    tag: "Ferah İç Mimari",
   },
   {
     src: ASSETS.luxuryGarden,
-    title: "Bağbaşı Havuzlu Modern Malikane",
-    tag: "Lüks Villa Koleksiyonu",
+    title: "Kuşdilli Bahçeli Müstakil Ev",
+    tag: "Geniş Parsel & Sakin Çevre",
   },
   {
     src: ASSETS.residence,
-    title: "Aşıkpaşa Vadi Park Projesi",
-    tag: "Yeni Nesil Akıllı Site",
+    title: "Aşıkpaşa 3+1 Sıfır Site Dairesi",
+    tag: "Park Çevresi Aile Sitesi",
   },
 ];
 
@@ -300,8 +300,8 @@ export function HomePage() {
                 transition={{ duration: 0.55, delay: 0.14, ease: [0.16, 1, 0.3, 1] }}
                 className="mt-3.5 max-w-2xl text-sm leading-relaxed text-slate-100/90 drop-shadow-[0_1px_10px_rgba(4,13,30,0.65)] sm:mt-5 sm:text-base lg:text-lg"
               >
-                Kırşehir&apos;in seçkin rezidans, müstakil villa, ticari plaza ve yüksek getirili imarlı arsa
-                portföylerine tek ekrandan ulaşın.
+                Kırşehir&apos;in seçkin sıfır daire, Mehtap Tepesi &amp; Kuşdilli müstakil villa, cadde dükkanı ve
+                imarlı arsa portföylerine tek ekrandan ulaşın.
                 <span className="hidden sm:inline">
                   {" "}
                   Veriye dayalı ekspertiz ve şeffaf tapu yönetimiyle risksiz yatırım yapın.
@@ -572,10 +572,10 @@ export function HomePage() {
                     className="h-12 w-full cursor-pointer rounded-xl border border-white/15 bg-white/[0.08] px-3.5 text-sm font-semibold text-white outline-none transition-colors focus:border-[#FF9202] focus:bg-white/[0.14]"
                   >
                     <option value="" className="bg-[#06142E] text-white">Tüm Kategoriler</option>
-                    <option value="Rezidans" className="bg-[#06142E] text-white">Rezidans</option>
-                    <option value="Villa" className="bg-[#06142E] text-white">Müstakil Villa</option>
                     <option value="Konut" className="bg-[#06142E] text-white">Konut / Daire</option>
-                    <option value="Ticari" className="bg-[#06142E] text-white">Ticari / Plaza</option>
+                    <option value="Dubleks" className="bg-[#06142E] text-white">Dubleks</option>
+                    <option value="Villa" className="bg-[#06142E] text-white">Müstakil Villa</option>
+                    <option value="Ticari" className="bg-[#06142E] text-white">Ticari / Dükkan</option>
                     <option value="Arsa" className="bg-[#06142E] text-white">İmarlı Arsa</option>
                   </select>
                 </div>

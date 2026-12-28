@@ -14,7 +14,7 @@ import {
 } from "lucide-react";
 import { formatTRY, KIRSEHIR_DISTRICTS } from "../data/properties";
 
-const TYPES = ["Daire / Rezidans", "Müstakil Villa", "Ticari / Dükkan", "İmarlı Arsa"];
+const TYPES = ["Daire / Dubleks", "Müstakil Villa", "Ticari / Dükkan", "İmarlı Arsa"];
 
 export function ValuationPage() {
   const [step, setStep] = useState<1 | 2 | 3>(1);

@@ -81,14 +81,14 @@ interface PropertyFormState {
 }
 
 const PRESET_GALLERY = [
-  { label: "Rezidans Salon", url: ASSETS.penthouse },
+  { label: "Dubleks Salon", url: ASSETS.penthouse },
   { label: "Müstakil Villa", url: ASSETS.villa },
   { label: "Modern Site", url: ASSETS.residence },
   { label: "Teras Dubleks", url: ASSETS.interiorTerrace },
-  { label: "Ticari Plaza", url: ASSETS.commercial },
+  { label: "Cadde Mağazası", url: ASSETS.commercial },
   { label: "İmarlı Arsa", url: ASSETS.land },
-  { label: "Lüks Yatak Odası", url: ASSETS.interiorBedroom },
-  { label: "Havuzlu Bahçe", url: ASSETS.luxuryGarden },
+  { label: "Modern Yatak Odası", url: ASSETS.interiorBedroom },
+  { label: "Bahçeli Villa", url: ASSETS.luxuryGarden },
 ];
 
 const EMPTY_FORM: PropertyFormState = {
@@ -852,7 +852,7 @@ export function AdminPage() {
                     className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3 text-sm font-semibold outline-none focus:border-[#002F6D] focus:bg-white"
                   >
                     <option value="Konut">Konut</option>
-                    <option value="Rezidans">Rezidans</option>
+                    <option value="Dubleks">Dubleks</option>
                     <option value="Villa">Villa</option>
                     <option value="Ticari">Ticari</option>
                     <option value="Arsa">Arsa</option>
@@ -1142,9 +1142,9 @@ export function AdminPage() {
                 className="h-11 rounded-xl border border-slate-200 bg-slate-50 px-3.5 text-sm font-semibold"
               >
                 <option value="">Tüm Kategoriler</option>
-                <option value="Rezidans">Rezidans</option>
-                <option value="Villa">Villa</option>
                 <option value="Konut">Konut</option>
+                <option value="Dubleks">Dubleks</option>
+                <option value="Villa">Villa</option>
                 <option value="Ticari">Ticari</option>
                 <option value="Arsa">Arsa</option>
               </select>

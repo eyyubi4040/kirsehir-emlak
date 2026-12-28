@@ -134,7 +134,7 @@ const propertyInputSchema = z.object({
   title: z.string().trim().min(4, "İlan başlığı en az 4 karakter olmalıdır.").max(140),
   subtitle: z.string().trim().min(4, "Kısa açıklama en az 4 karakter olmalıdır.").max(220),
   type: z.enum(["Satılık", "Kiralık"]),
-  category: z.enum(["Konut", "Villa", "Rezidans", "Ticari", "Arsa"]),
+  category: z.enum(["Konut", "Dubleks", "Villa", "Ticari", "Arsa"]),
   price: z.coerce.number().positive("Fiyat 0'dan büyük olmalıdır."),
   district: z.string().trim().min(2).max(60).default("Merkez"),
   neighborhood: z.string().trim().min(2, "Mahalle bilgisi zorunludur.").max(100),
@@ -393,7 +393,7 @@ Bun.serve({
           if (typeof body.title === "string" && body.title.trim()) patch.title = body.title.trim();
           if (typeof body.subtitle === "string" && body.subtitle.trim()) patch.subtitle = body.subtitle.trim();
           if (body.type === "Satılık" || body.type === "Kiralık") patch.type = body.type;
-          if (["Konut", "Villa", "Rezidans", "Ticari", "Arsa"].includes(body.category)) {
+          if (["Konut", "Dubleks", "Villa", "Ticari", "Arsa"].includes(body.category)) {
             patch.category = body.category;
           }
           if (body.price !== undefined && Number(body.price) > 0) patch.price = Math.round(Number(body.price));

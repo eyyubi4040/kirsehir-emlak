@@ -56,7 +56,7 @@ export function Footer() {
                 </li>
                 <li>
                   <Link to="/portfoy?tip=Kiralık" className="transition-colors hover:text-[#FF9202]">
-                    Kiralık Rezidans &amp; Ofis
+                    Kiralık Daire &amp; Ofis
                   </Link>
                 </li>
                 <li>
@@ -66,7 +66,7 @@ export function Footer() {
                 </li>
                 <li>
                   <Link to="/portfoy?kategori=Ticari" className="transition-colors hover:text-[#FF9202]">
-                    Ticari &amp; Plaza Portföyü
+                    Ticari Dükkan &amp; Ofisler
                   </Link>
                 </li>
                 <li>

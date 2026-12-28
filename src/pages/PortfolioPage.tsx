@@ -5,7 +5,7 @@ import type { ListingType, PropertyCategory } from "../data/properties";
 import { PropertyCard } from "../components/PropertyCard";
 import { useAppContext } from "../context/FavoritesContext";
 
-const CATEGORIES: ("Tümü" | PropertyCategory)[] = ["Tümü", "Rezidans", "Villa", "Konut", "Ticari", "Arsa"];
+const CATEGORIES: ("Tümü" | PropertyCategory)[] = ["Tümü", "Konut", "Dubleks", "Villa", "Ticari", "Arsa"];
 
 export function PortfolioPage() {
   const [searchParams, setSearchParams] = useSearchParams();
@@ -147,12 +147,13 @@ export function PortfolioPage() {
               >
                 <option value="">Tüm Mahalleler</option>
                 <option value="Kervansaray">Kervansaray</option>
-                <option value="Bağbaşı">Bağbaşı</option>
+                <option value="Mehtap">Mehtap Tepesi</option>
+                <option value="Kuşdilli">Kuşdilli / Terme Cad.</option>
                 <option value="Aşıkpaşa">Aşıkpaşa</option>
-                <option value="Yenice">Yenice / Ankara Cad.</option>
+                <option value="Nasuhdede">Nasuhdede</option>
+                <option value="Bağbaşı">Bağbaşı (Üniversite)</option>
                 <option value="Medrese">Medrese</option>
-                <option value="Kuşdilli">Kuşdilli</option>
-                <option value="Bahçelievler">Bahçelievler</option>
+                <option value="Yenice">Yenice / Ankara Cad.</option>
               </select>
             </div>
 
